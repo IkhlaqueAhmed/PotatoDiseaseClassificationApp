@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AgriGuard AI | Potato Disease Diagnostics</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+    <style>
+        :root {
+            --primary-color: #00d2ff;
+            --secondary-color: #3a7bd5;
+            --accent-color: #38ef7d;
+            --dark-bg: #0f172a;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .navbar-brand {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 90vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.9)), url('/static/hero_bg.png');
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 4rem;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #94a3b8;
+            margin-bottom: 2.5rem;
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Analysis Section */
+        .analysis-section {
+            padding: 4rem 0;
+            scroll-margin-top: 100px;
+        }
+
+        .upload-zone {
+            border: 2px dashed var(--glass-border);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .upload-zone:hover {
+            border-color: var(--primary-color);
+            background: rgba(0, 210, 255, 0.05);
+        }
+
+        .upload-zone i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Buttons */
+        .btn-premium {
+            padding: 0.8rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary-grad {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            border: none;
+            color: white;
+        }
+
+        .btn-primary-grad:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 210, 255, 0.3);
+            color: white;
+        }
+
+        .btn-outline-white {
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            background: transparent;
+        }
+
+        .btn-outline-white:hover {
+            background: white;
+            color: var(--dark-bg);
+        }
+
+        /* Features */
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(0, 210, 255, 0.1);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Results Styling */
+        .result-badge {
+            padding: 0.5rem 1.5rem;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .severity-meter-container {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--glass-border);
+        }
+
+        .treatment-card {
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            height: 100%;
+        }
+
+        .treatment-header {
+            padding: 1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero {
+                height: auto;
+                padding: 120px 0 80px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fa-solid fa-leaf me-2"></i>AgriGuard AI
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#analyze">Analyze</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/webcam">Webcam Mode</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content animate__animated animate__fadeInUp">
+                <span
+                    class="badge bg-primary bg-opacity-10 text-primary mb-3 px-3 py-2 border border-primary border-opacity-25">
+                    Next-Gen Agriculture Technology
+                </span>
+                <h1>AI-Powered Potato <br> Health Diagnostics</h1>
+                <p>Protect your harvest with state-of-the-art computer vision. Detect diseases early, quantify infection
+                    severity, and get expert treatment recommendations in seconds.</p>
+                <div class="d-flex gap-3">
+                    <a href="#analyze" class="btn btn-premium btn-primary-grad">Start Analysis</a>
+                    <a href="/webcam" class="btn btn-premium btn-outline-white">Live Webcam</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="container mb-5">
+        <div class="text-center mb-5">
+            <h2 class="display-5 mb-3">Intelligent Crop Protection</h2>
+            <p class="text-muted">Advanced features designed for modern precision farming.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="glass-card h-100">
+                    <div class="feature-icon"><i class="fa-solid fa-microscope"></i></div>
+                    <h4>Deep Learning Analysis</h4>
+                    <p class="text-muted">Trained on thousands of images to identify Early Blight, Late Blight, and
+                        healthy leaves with high precision.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="glass-card h-100">
+                    <div class="feature-icon"><i class="fa-solid fa-chart-pie"></i></div>
+                    <h4>Severity Assessment</h4>
+                    <p class="text-muted">Quantitative analysis of infection coverage using activation mapping to help
+                        you prioritize treatment.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="glass-card h-100">
+                    <div class="feature-icon"><i class="fa-solid fa-kit-medical"></i></div>
+                    <h4>Expert Treatments</h4>
+                    <p class="text-muted">Get tailored organic and chemical treatment advice curated by agricultural
+                        experts for every diagnosis.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Analysis Section -->
+    <section id="analyze" class="analysis-section">
+        <div class="container">
+            <div class="glass-card mx-auto" style="max-width: 1000px;">
+                <div class="text-center mb-5">
+                    <h2 class="mb-3">Diagnostic Center</h2>
+                    <p class="text-muted">Upload a clear photo of a potato leaf to begin the AI analysis.</p>
+                </div>
+
+                <!-- Upload Form -->
+                <form action="/#analyze" method="post" enctype="multipart/form-data" class="mb-5">
+                    <div class="upload-zone mb-4" onclick="document.getElementById('fileInput').click()">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <h4>Click or Drag & Drop Image</h4>
+                        <p class="text-muted">Supports JPG, PNG, and JPEG</p>
+                        <input type="file" id="fileInput" name="file" accept=".jpg, .jpeg, .png" class="d-none"
+                            onchange="this.form.submit()">
+                    </div>
+                    {% if message %}
+                    <div class="alert alert-danger bg-danger bg-opacity-10 border-danger text-danger rounded-4">
+                        <i class="fa-solid fa-circle-exclamation me-2"></i>{{ message }}
+                    </div>
+                    {% endif %}
+                </form>
+
+                {% if image_path %}
+                <div class="animate__animated animate__fadeIn">
+                    <hr class="my-5 border-secondary opacity-25">
+
+                    <div class="row g-4 mb-5">
+                        <!-- Original Image -->
+                        <div class="col-md-6">
+                            <div class="text-center">
+                                <h5 class="mb-3 text-uppercase small tracking-wider">Original Capture</h5>
+                                <div
+                                    class="position-relative rounded-4 overflow-hidden border border-secondary border-opacity-25 shadow-lg">
+                                    <img src="{{ image_path }}" alt="Uploaded Image" class="img-fluid w-100">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- GradCAM Heatmap -->
+                        {% if gradcam_path %}
+                        <div class="col-md-6">
+                            <div class="text-center">
+                                <h5 class="mb-3 text-uppercase small tracking-wider">AI Focus Analysis (CAM)</h5>
+                                <div
+                                    class="position-relative rounded-4 overflow-hidden border border-secondary border-opacity-25 shadow-lg">
+                                    <img src="{{ gradcam_path }}" alt="GradCAM Heatmap" class="img-fluid w-100">
+                                </div>
+                                <p class="small text-muted mt-3">
+                                    <i class="fa-solid fa-circle-info me-1"></i>
+                                    Highlighted areas show where the AI detected symptoms.
+                                </p>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Prediction Results -->
+                    <div class="glass-card border-primary border-opacity-25 mb-5">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                            <div>
+                                <h6 class="text-uppercase small text-primary mb-1">Diagnostic Result</h6>
+                                <h3 class="mb-0">{{ predicted_label }}</h3>
+                            </div>
+                            <div class="text-end">
+                                <h6 class="text-uppercase small text-muted mb-1">AI Confidence</h6>
+                                <h3 class="mb-0 text-primary">{{ confidence }}%</h3>
+                            </div>
+                            <div class="fs-1">
+                                {% if 'healthy' in predicted_label.lower() %}
+                                <i class="fa-solid fa-circle-check text-success"></i>
+                                {% else %}
+                                <i class="fa-solid fa-triangle-exclamation text-warning"></i>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Disease Severity Assessment -->
+                    {% if severity %}
+                    <div class="severity-meter-container mb-5">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="mb-0"><i class="fa-solid fa-chart-simple me-2 text-primary"></i>Severity
+                                Assessment</h5>
+                            <span
+                                class="badge bg-{{ severity.color }} bg-opacity-10 text-{{ severity.color }} border border-{{ severity.color }} border-opacity-25 px-3 py-2">
+                                {{ severity.label }}
+                            </span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2 small">
+                            <span class="text-muted">Infection Coverage</span>
+                            <span class="fw-bold">{{ severity.score }}%</span>
+                        </div>
+                        <div class="progress bg-dark" style="height: 12px; border-radius: 100px;">
+                            <div class="progress-bar progress-bar-striped progress-bar-animated bg-{{ severity.color }}"
+                                role="progressbar" style="width: {{ severity.score }}%;"
+                                aria-valuenow="{{ severity.score }}" aria-valuemin="0" aria-valuemax="100">
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Treatment Recommendations -->
+                    {% if treatment %}
+                    <div class="treatment-section animate__animated animate__fadeInUp">
+                        <h3 class="text-center mb-5"><i
+                                class="fa-solid fa-hand-holding-medical me-2 text-primary"></i>Treatment Protocol</h3>
+
+                        <div class="glass-card mb-4 border-warning border-opacity-25">
+                            <h5 class="text-warning mb-3"><i class="fa-solid fa-book-open me-2"></i>Disease Overview
+                            </h5>
+                            <p class="mb-0">{{ treatment.description }}</p>
+                        </div>
+
+                        <div class="row g-4 mb-4">
+                            <div class="col-md-6">
+                                <div class="treatment-card bg-dark bg-opacity-50">
+                                    <div
+                                        class="treatment-header bg-success bg-opacity-10 text-success border-bottom border-success border-opacity-25">
+                                        <i class="fa-solid fa-seedling"></i>Organic Solutions
+                                    </div>
+                                    <div class="p-4">
+                                        <ul class="list-unstyled mb-0">
+                                            {% for item in treatment.organic_treatments %}
+                                            <li class="mb-3 d-flex gap-2">
+                                                <i class="fa-solid fa-check text-success mt-1 small"></i>
+                                                <span>{{ item }}</span>
+                                            </li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="treatment-card bg-dark bg-opacity-50">
+                                    <div
+                                        class="treatment-header bg-primary bg-opacity-10 text-primary border-bottom border-primary border-opacity-25">
+                                        <i class="fa-solid fa-flask"></i>Chemical Controls
+                                    </div>
+                                    <div class="p-4">
+                                        <ul class="list-unstyled mb-0">
+                                            {% for item in treatment.chemical_treatments %}
+                                            <li class="mb-3 d-flex gap-2">
+                                                <i class="fa-solid fa-check text-primary mt-1 small"></i>
+                                                <span>{{ item }}</span>
+                                            </li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card bg-primary bg-opacity-5 border-primary border-opacity-10 mb-4">
+                            <h5 class="text-primary mb-3"><i class="fa-solid fa-shield-halved me-2"></i>Preventive
+                                Measures</h5>
+                            <div class="row g-3">
+                                {% for item in treatment.preventive_measures %}
+                                <div class="col-md-6">
+                                    <div class="d-flex gap-2 small">
+                                        <i class="fa-solid fa-shield text-primary mt-1 opacity-50"></i>
+                                        <span>{{ item }}</span>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <div
+                            class="alert alert-warning bg-warning bg-opacity-10 border-warning border-opacity-25 text-warning rounded-4 p-4">
+                            <div class="d-flex gap-3">
+                                <i class="fa-solid fa-lightbulb fs-4"></i>
+                                <div>
+                                    <h6 class="fw-bold mb-1">Expert Advice</h6>
+                                    <p class="mb-0 small">{{ treatment.when_to_treat }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-5 border-top border-secondary border-opacity-10 mt-5">
+        <div class="container text-center">
+            <p class="text-muted small">© 2025 AgriGuard AI. Advanced Crop Diagnostics System.</p>
+            <div class="d-flex justify-content-center gap-4 mt-3">
+                <a href="#" class="text-muted"><i class="fa-brands fa-github"></i></a>
+                <a href="#" class="text-muted"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#" class="text-muted"><i class="fa-brands fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
